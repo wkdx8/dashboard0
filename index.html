@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242529">
+  <title>대학교 등록금 비교 | 2025–2026</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="window">
+    <div class="window-bar">
+      <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="window-title">2025–2026 대학교 등록금</span>
+      <a href="#resources">보고서와 영상 <span aria-hidden="true">↗</span></a>
+    </div>
+    <main>
+      <header class="hero">
+        <p class="eyebrow">2025 → 2026</p>
+        <h1>대학교 등록금의 변화</h1>
+        <p class="intro">같은 대학교·캠퍼스의 두 해 등록금을 설립구분과 지역별로 비교합니다.</p>
+      </header>
+      <form class="filters" aria-label="등록금 비교 조건">
+        <div><label for="ownership">설립구분</label><select id="ownership"><option value="">전체</option></select></div>
+        <div><label for="region">지역</label><select id="region"><option value="">전체 지역</option></select></div>
+        <button type="reset" class="reset">초기화</button>
+        <p class="selection" id="selection" role="status"></p>
+      </form>
+      <section aria-labelledby="summary-title">
+        <h2 id="summary-title" class="sr-only">등록금 요약</h2>
+        <div class="cards">
+          <article><h3>2026년 평균 등록금</h3><p class="metric" id="current"></p><p class="detail" id="prior"></p></article>
+          <article><h3>전년 대비 평균 변화</h3><p class="metric" id="change"></p><p class="detail" id="rate"></p></article>
+          <article><h3>등록금이 오른 곳</h3><p class="metric" id="raised"></p><p class="detail" id="share"></p></article>
+        </div>
+      </section>
+      <div class="charts">
+        <section class="panel" aria-labelledby="years-title">
+          <h2 id="years-title">연도별 평균 등록금</h2>
+          <p class="subtle">학교·캠퍼스별 단순평균 · 단위 만 원</p>
+          <div id="annual-chart"></div>
+        </section>
+        <section class="panel" aria-labelledby="changes-title">
+          <h2 id="changes-title">등록금 변동 현황</h2>
+          <p class="subtle">2025년 대비 2026년</p>
+          <div id="distribution"></div>
+        </section>
+      </div>
+      <details class="records panel">
+        <summary>학교·캠퍼스별 비교 <span id="row-count"></span></summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="학교와 캠퍼스별 등록금 비교 표">
+          <table>
+            <thead><tr><th scope="col">학교·캠퍼스</th><th scope="col">설립구분</th><th scope="col">지역</th><th scope="col">2025년 (만 원)</th><th scope="col">2026년 (만 원)</th><th scope="col">증감률</th></tr></thead>
+            <tbody id="records"></tbody>
+          </table>
+        </div>
+      </details>
+      <section class="resources" id="resources" aria-labelledby="resources-title">
+        <h2 id="resources-title">보고서와 영상</h2>
+        <p class="subtle">두 자료는 전체 분석 결과를 담고 있습니다.</p>
+        <div class="tabs" role="tablist" aria-label="보고서와 영상 보기">
+          <button type="button" role="tab" id="video-tab" aria-controls="video-panel" aria-selected="true">모션그래픽</button>
+          <button type="button" role="tab" id="pdf-tab" aria-controls="pdf-panel" aria-selected="false" tabindex="-1">PDF 보고서</button>
+        </div>
+        <div role="tabpanel" id="video-panel" aria-labelledby="video-tab">
+          <video controls playsinline preload="metadata" aria-label="한국어 내레이션과 자막이 포함된 등록금 모션그래픽" src="../2025-2026 대학교 등록금 모션그래픽.mp4"></video>
+          <a class="file-link" href="../2025-2026 대학교 등록금 모션그래픽.mp4" target="_blank" rel="noopener">영상 새 탭에서 열기 ↗</a>
+        </div>
+        <div role="tabpanel" id="pdf-panel" aria-labelledby="pdf-tab" hidden>
+          <a class="file-link" id="pdf-link" href="../2025년과 2026년 대학교 등록금 시각화 보고서.pdf" target="_blank" rel="noopener">PDF 새 탭에서 열기 ↗</a>
+          <iframe id="pdf-viewer" title="2025년과 2026년 대학교 등록금 시각화 보고서"></iframe>
+        </div>
+      </section>
+      <footer>
+        <p>두 해 모두 등록금이 0원보다 큰 동일 대학교·캠퍼스를 비교했습니다. ‘공립’과 ‘국립’은 원본의 설립구분이며, 광주와 전남은 2026년 표기에 따라 ‘전남광주’로 묶었습니다. 평균에는 재학생 수와 장학금을 반영하지 않았습니다.</p>
+        <p>자료 <a href="../2025.xlsx">2025년 등록금 현황</a> · <a href="../2026.xlsx">2026년 등록금 현황</a></p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
